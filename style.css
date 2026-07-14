@@ -1,0 +1,180 @@
+/* =========================================================
+   style.css
+   FORMATTING STYLES (colors, text, lists, links)
+   Covers Tutorial 2 - Intro to CSS
+   ========================================================= */
+
+/* ----- Format text + background (Tutorial 2) ----- */
+body {
+    font-family: Verdana, Arial, sans-serif;
+    color: #333333;
+    background-color: #FCEFD9;     /* sandy beige page background */
+    margin: 0;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: #0E7C89;                /* dark teal headings */
+}
+
+header, footer {
+    background-color: #0E7C89;     /* Tutorial 2: background formatting */
+    color: #ffffff;
+    padding: 15px;
+    text-align: center;
+}
+
+/* ----- Format lists (Tutorial 2) ----- */
+ul.feature-list {
+    list-style-type: square;
+    color: #0E7C89;
+}
+
+nav ul {
+    list-style-type: none;         /* remove default bullets from nav */
+    margin: 0;
+    padding: 0;
+}
+
+/* ----- Pseudo-elements (Tutorial 2) ----- */
+h2::before {
+    content: "\1F33A ";            /* little flower before every h2 */
+}
+
+/* ----- Pseudo-classes (Tutorial 2) ----- */
+.card:first-child {
+    border: 3px solid #FF7A59;     /* highlight the first card on a page */
+}
+
+/* ----- Contextual selector (Tutorial 2) -----
+   Only selects <a> tags that are inside <li> inside <ul> inside <nav> */
+nav ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px;
+    display: inline-block;
+}
+
+/* ----- Attribute selector (Tutorial 2) -----
+   Selects any link whose href starts with "mailto:" */
+a[href^="mailto:"] {
+    font-weight: bold;
+    color: #FF7A59;
+}
+
+/* ----- Pseudo-classes for hyperlinks (Tutorial 2) ----- */
+a:link    { color: #0E7C89; }
+a:visited { color: #6c757d; }
+a:hover   { color: #FF7A59; text-decoration: underline; }
+a:active  { color: #b85436; }
+
+/* Fix: a:link was winning over "nav ul li a" and making the nav text
+   teal on a teal background (invisible until hover). This makes the
+   nav links white all the time, like they were supposed to be. */
+nav a:link,
+nav a:visited {
+    color: #ffffff;
+}
+
+/* Simple button style used on a few links */
+.btn {
+    background-color: #FF7A59;
+    color: #ffffff !important;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    display: inline-block;
+}
+.btn:hover { background-color: #e0613f; color: #ffffff !important; }
+
+/* ----- Form formatting (Tutorial 7) ----- */
+
+fieldset {
+    border: 2px solid #0E7C89;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    padding: 15px 20px;
+}
+
+legend {
+    color: #0E7C89;
+    font-weight: bold;
+    padding: 0 10px;
+}
+
+.booking-form label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+    color: #333333;
+}
+
+.booking-form input[type="text"],
+.booking-form input[type="email"],
+.booking-form input[type="tel"],
+.booking-form input[type="date"],
+.booking-form input[type="time"],
+.booking-form input[type="number"],
+.booking-form select,
+.booking-form textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1em;
+}
+
+.booking-form textarea { resize: vertical; }
+
+/* ----- Focus pseudo class used with valid/invalid (Tutorial 7) -----
+   When a field is clicked into (focus) we show green if it is valid
+   and red if it is invalid, so the guest gets instant feedback. */
+.booking-form input:focus {
+    outline: none;
+    border-color: #FF7A59;
+}
+.booking-form input:focus:valid {
+    border-color: #2e7d32;
+}
+.booking-form input:focus:invalid {
+    border-color: #c62828;
+}
+
+.radio-group label,
+.checkbox-group label {
+    display: inline-block;
+    font-weight: normal;
+    margin-right: 15px;
+    margin-top: 8px;
+}
+
+.form-buttons {
+    margin-top: 20px;
+}
+
+.form-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    margin-right: 10px;
+}
+
+button[type="submit"] { background-color: #0E7C89; color: #ffffff; }
+button[type="submit"]:hover { background-color: #0b6069; }
+
+button[type="reset"] { background-color: #cccccc; color: #333333; }
+button[type="reset"]:hover { background-color: #b3b3b3; }
+
+#discountBtn {
+    background-color: #FF7A59;
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#discountBtn:hover { background-color: #e0613f; }

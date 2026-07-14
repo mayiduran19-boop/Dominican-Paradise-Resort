@@ -1,0 +1,131 @@
+/* =========================================================
+   layout.css
+   PAGE LAYOUT (flexbox, floats, grid, positioning, mobile)
+   Covers Tutorial 3 - Page Layouts and Tutorial 5 - Mobile Design
+   ========================================================= */
+
+* { box-sizing: border-box; }
+
+/* ----- Flexbox nav bar (Tutorial 5) ----- */
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* ----- Relative positioning (Tutorial 3) ----- */
+.hero {
+    position: relative;
+}
+.hero img {
+    width: 100%;
+    display: block;
+}
+
+/* ----- Absolute positioning (Tutorial 3) -----
+   This text box sits on top of the hero image */
+.hero-text {
+    position: absolute;
+    top: 25%;
+    left: 8%;
+    background-color: rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+    padding: 20px;
+    max-width: 80%;
+}
+
+/* ----- Flexbox feature cards (Tutorial 5) ----- */
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+}
+.card {
+    background-color: #ffffff;
+    flex: 1 1 250px;
+    padding: 15px;
+    text-align: center;
+}
+
+/* ----- Floated layout (Tutorial 3) -----
+   Image floats to the left, text wraps around it */
+.float-section {
+    overflow: hidden;      /* Tutorial 3: handle overflow / clears the float */
+    padding: 20px;
+}
+.float-section img {
+    float: left;            /* Tutorial 3: block & floating element */
+    width: 280px;
+    margin: 0 20px 10px 0;
+}
+
+/* ----- Grid layout (Tutorial 3) ----- */
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+
+/* ----- Handling overflow (Tutorial 3) -----
+   Fixed-height box with a scrollbar for guest reviews */
+.reviews-box {
+    height: 150px;
+    overflow-y: auto;
+    background-color: #ffffff;
+    padding: 10px 15px;
+    margin: 0 20px 20px 20px;
+}
+
+/* ----- Booking form layout (Tutorial 7) ----- */
+.booking-form {
+    background-color: #ffffff;
+    padding: 25px;
+    margin: 20px;
+    border-radius: 8px;
+}
+
+/* Flexbox layout for paired form fields (Tutorial 5) */
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.form-row > div {
+    flex: 1 1 200px;
+}
+
+/* ----- JavaScript info panel layout (Tutorial 9 display) ----- */
+.js-panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+    margin: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    text-align: center;
+}
+.js-panel div {
+    flex: 1 1 220px;
+}
+
+/* ----- Responsive design with media query (Tutorial 5) ----- */
+@media (max-width: 700px) {
+    nav ul {
+        flex-direction: column;     /* stack nav links on small screens */
+        text-align: center;
+    }
+    .packages-grid {
+        grid-template-columns: 1fr;  /* one column on phones */
+    }
+    .float-section img {
+        float: none;
+        width: 100%;
+        margin: 0 0 10px 0;
+    }
+    .form-row {
+        flex-direction: column;      /* stack form fields on phones */
+    }
+}

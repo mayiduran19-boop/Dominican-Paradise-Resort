@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book your stay at Dominican Paradise Resort">
+    <title>Dominican Paradise Resort - Book Now</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="layout.css">
+
+</head>
+<body>
+
+<header>
+    <h1>Dominican Paradise Resort</h1>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="booking.html">Book Now</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <h2 style="text-align:center;">Reserve Your Stay</h2>
+
+    <!-- JavaScript panel (Tutorial 9): clock, countdown, and discount button.
+         See script.js for the function/setInterval/setTimeout/Math/alert/countdown code -->
+    <section class="js-panel">
+        <div>
+            <h3>Resort Time</h3>
+            <p id="clock">--:--:--</p>
+        </div>
+        <div>
+            <h3>Summer Sale Ends In</h3>
+            <p id="countdown">Loading...</p>
+        </div>
+        <div>
+            <h3>Feeling Lucky?</h3>
+            <button type="button" id="discountBtn" onclick="getDiscount()">Get My Discount Code</button>
+            <p id="discountResult"></p>
+        </div>
+    </section>
+
+    <!-- Reservation form (Tutorial 7) -->
+    <form class="booking-form" action="#" method="get" id="bookingForm">
+
+        <!-- Field set 1 -->
+        <fieldset>
+            <legend>Guest Information</legend>
+
+            <!-- Text input with minlength/maxlength validation -->
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" minlength="2" maxlength="50" required placeholder=" ">
+
+            <div class="form-row">
+                <div>
+                    <!-- Email input: mobile keyboard type -->
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder=" ">
+                </div>
+                <div>
+                    <!-- Tel input with pattern validation -->
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                           placeholder="e.g. 555-123-4567" title="Format: 555-123-4567" required>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Field set 2 -->
+        <fieldset>
+            <legend>Stay Details</legend>
+
+            <div class="form-row">
+                <div>
+                    <!-- Date input -->
+                    <label for="checkin">Check-in Date</label>
+                    <input type="date" id="checkin" name="checkin" required>
+                </div>
+                <div>
+                    <!-- Time input -->
+                    <label for="arriveTime">Estimated Arrival Time</label>
+                    <input type="time" id="arriveTime" name="arriveTime">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div>
+                    <!-- Selection list -->
+                    <label for="nights">Number of Nights</label>
+                    <select id="nights" name="nights" required>
+                        <option value="">-- Select --</option>
+                        <option value="3">3 Nights</option>
+                        <option value="5">5 Nights</option>
+                        <option value="7">7 Nights</option>
+                        <option value="14">14 Nights</option>
+                    </select>
+                </div>
+                <div>
+                    <!-- Spinner (number input) -->
+                    <label for="guests">Number of Guests</label>
+                    <input type="number" id="guests" name="guests" min="1" max="10" value="2" required onchange="showGuestCount()">
+                </div>
+            </div>
+
+            <!-- Radio buttons -->
+            <label>Room Type</label>
+            <div class="radio-group">
+                <label><input type="radio" name="roomType" value="ocean" checked> Ocean View</label>
+                <label><input type="radio" name="roomType" value="garden"> Garden View</label>
+                <label><input type="radio" name="roomType" value="suite"> Suite</label>
+            </div>
+        </fieldset>
+
+        <!-- Field set 3 -->
+        <fieldset>
+            <legend>Preferences &amp; Add-ons</legend>
+
+            <!-- Range slider -->
+            <label for="budget">Budget per Person: <span id="budgetValue">1500</span> USD</label>
+            <input type="range" id="budget" name="budget" min="500" max="3000" step="100" value="1500"
+                   oninput="document.getElementById('budgetValue').textContent = this.value">
+
+            <!-- Checkboxes -->
+            <label>Add-ons</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="addons" value="transfer"> Airport Transfer</label>
+                <label><input type="checkbox" name="addons" value="spa"> Spa Package</label>
+                <label><input type="checkbox" name="addons" value="excursion"> Cultural Excursion</label>
+            </div>
+
+            <!-- Datalist -->
+            <label for="area">Preferred Area (start typing)</label>
+            <input type="text" id="area" name="area" list="areaOptions" placeholder="Beachfront, Pool Area...">
+            <datalist id="areaOptions">
+                <option value="Beachfront">
+                <option value="Pool Area">
+                <option value="Garden Wing">
+                <option value="Adults-Only Section">
+            </datalist>
+
+            <!-- Text area -->
+            <label for="requests">Special Requests</label>
+            <textarea id="requests" name="requests" rows="4" placeholder="Let us know how we can make your stay perfect..."></textarea>
+        </fieldset>
+
+        <div class="form-buttons">
+            <button type="submit">Submit Reservation</button>
+            <button type="reset">Cancel &amp; Reset</button>
+        </div>
+    </form>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Dominican Paradise Resort | Puerto Plata, Dominican Republic</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
